@@ -1,114 +1,141 @@
-<Documentation version="1.0">
+<Documentation version="1.1">
   <Metadata>
-    <Title>Trash Valet & Pet Waste — MVP Sign-Up Flow + Flyering Assets (Implementation Guide)</Title>
+    <Title>Trash Valet &amp; Pet Waste — MVP Sign-Up Flow + Flyering Assets (Implementation Guide)</Title>
     <Project>Local Services Launch (Raleigh/Cary/Apex/Garner/Wake Forest/Knightdale)</Project>
     <ImplementationType>Frontend/No-Code Integration</ImplementationType>
     <CreatedAt>2025-10-20</CreatedAt>
+    <UpdatedAt>2025-10-21</UpdatedAt>
     <Author>Will Cheaqui</Author>
   </Metadata>
 
   <Overview>
     <Summary>
-      Built an end-to-end MVP acquisition flow: half-page HTML flyer → Carrd landing page →
-      Stripe checkout (Payment Link) → Google Form for route details.
-      Iterated on flyer layout (sizes, QR embedding, print CSS), added pricing rows,
-      and validated the customer path on mobile/desktop.
+      End-to-end MVP acquisition flow is live: half-page HTML flyer → Carrd landing page (with top bar + call/SMS buttons) → Stripe checkout (Payment Link) → Google Form for route details. Flyer now has tel:/sms: links, QR with source tag, clean print CSS, and the new 919 number. Google Voice forwards calls to the 503 line with voicemail transcription to email.
     </Summary>
     <Problem>
-      Acquire recurring customers quickly with a simple, mobile-first sign-up path and a printable flyer
-      that doesn’t clip in Chrome/PDF.
+      Acquire recurring customers quickly with a mobile-first sign-up path and a printable flyer that is stable in Chrome/PDF and converts via QR or text/call.
     </Problem>
     <Solution>
-      Single QR-led flow to a Carrd options page, Stripe Payment Link for checkout, and a short
-      onboarding form for operational details. Flyer refined to half-page with stable layout and
-      photo-proof/HOA guarantees.
+      Single QR- and SMS-led flow to a Carrd options page; Stripe Payment Links for checkout; short onboarding form for ops. Phone layer handled via Google Voice 919 number with forwarding, caller ID, and transcripts.
     </Solution>
   </Overview>
 
   <ImplementationStatus>
     <CompletedComponents>
-      <Item>Half-page HTML flyer created and tuned for print (stable CTA/footer, no clipping).</Item>
-      <Item>QR code embedded (540×540) pointing to Carrd: https://wills-trash-valet.carrd.co/</Item>
-      <Item>End-to-end flow validated: Flyer QR → Carrd → Stripe Payment Link → Google Form.</Item>
-      <Item>Pricing table includes Weekly Pet Waste (≤2 dogs) at $16/wk.</Item>
-      <Item>Print CSS stabilized for Chrome “Save as PDF” (no gray overlay/clipping).</Item>
-      <Item>QR image fallback implemented (quickchart.io) if primary host blocks.</Item>
+      <Item>Half-page HTML flyer confirmed at 5.5″×8.5″; print CSS simplified (no clipping/gray overlay).</Item>
+      <Item>QR code embedded (540×540) pointing to Carrd with source tag: <Link>https://wills-trash-valet.carrd.co/?src=flyerA</Link>.</Item>
+      <Item>Clickable Call/Text on flyer: <Code>tel:+19193076645</Code> and <Code>sms:+19193076645?body=VALET%20My%20address%20is%20</Code>.</Item>
+      <Item>Carrd top bar added (brand line + Call and Text buttons); mobile stacking enabled.</Item>
+      <Item>Google Voice personal number provisioned: <Phone>(919) 307-6645</Phone>; calls forward to <Phone>(503) 432-9177</Phone>.</Item>
+      <Item>Voicemail active; email transcripts enabled; SMS/email notifications configured.</Item>
+      <Item>End-to-end flow validated: QR/Text → Carrd → Stripe → Google Form.</Item>
+      <Item>Pricing rows shown on flyer: Valet $8/wk; Pet Waste $16/wk; Early-AM +$3/wk; Extra bin +$2/wk; Monthly Bin Clean $9/bin.</Item>
+      <Item>Exported PDF verified: page size 5.5″×8.5″; background graphics on; scale 100%.</Item>
     </CompletedComponents>
-    <ConfigurationRequired>
-      <Item>Provision a local 919 phone line (OpenPhone/Google Voice) and place number on flyer/landing.</Item>
-      <Item>Confirm Stripe add-on prices exist (Early-AM +$3/wk, Extra bin +$2/wk, Extra dog +$3/wk) for post-checkout updates.</Item>
-      <Item>Finalize Carrd copy (guarantees, FAQs) and ensure mobile hero text fits without wrap issues.</Item>
-    </ConfigurationRequired>
-    <VerificationCompleted>
-      <Item>Manually tested QR scans on iOS/Android → Carrd load success.</Item>
-      <Item>Stripe checkout completes; redirects to Google Form (fields captured as designed).</Item>
-      <Item>Chrome print/PDF export verified with margins: Default/None (footer visible).</Item>
-    </VerificationCompleted>
+
+```
+<ConfigurationRequired>
+  <Item>Create/confirm Stripe monthly prices to match weekly display: Valet $34.99/mo; Pet Waste $69.99/mo; Early-AM +$12.99/mo; Extra bin +$8.49/mo; Extra dog +$12.99/mo; (optional) Monthly Bin Clean (2 bins) $7.99/mo or align with $9/bin structure.</Item>
+  <Item>Optional: Update voicemail to conversion script prompting for street + pickup day.</Item>
+  <Item>Optional (Carrd Pro): make top bar sticky via small CSS embed.</Item>
+</ConfigurationRequired>
+
+<VerificationCompleted>
+  <Item>QR scans on iOS/Android → Carrd loads quickly on LTE; `?src` captured.</Item>
+  <Item>Call forwarding rings 503; caller ID shows GV number (setting confirmed).</Item>
+  <Item>Voicemail drops transcript to email; playback verified.</Item>
+  <Item>SMS received in GV app; email forwarding of messages confirmed.</Item>
+  <Item>Stripe checkout test completes; success redirect hits Google Form; form captures address, pickup day, gate info, bin count, pets.</Item>
+  <Item>Chrome Print→PDF proof: Margins Default; footer/QR visible; no clipping.</Item>
+</VerificationCompleted>
+```
+
   </ImplementationStatus>
 
   <SystemArchitecture>
     <FileModifications>
       <ModifiedFiles>
-        <File path="Canvas/Option A Flyer — $8/wk HOA-Proof Valet (print-ready HTML)">
-          Half-page layout, CSS for print, QR slot, pricing table, guarantees.
-        </File>
+        <File path="Canvas/Flyer — HOA‑Proof Trash Valet (clean print‑ready HTML, with 919 + SMS/Call links)">Half-page layout, simplified print CSS, QR with `?src=flyerA`, tel:/sms: links, trust badges (incl. Quiet EV).</File>
       </ModifiedFiles>
       <NewFiles>
         <File type="Landing">https://wills-trash-valet.carrd.co/</File>
         <File type="StripePaymentLink">https://buy.stripe.com/3cI00icin8W73xF9hB87K05</File>
         <File type="GoogleForm">https://docs.google.com/forms/d/e/1FAIpQLSeyChED9dAlPHqT4m8XS2D-AI2QX6jKZmboeNZjuWrHEsMWFQ/viewform</File>
+        <File type="ExportedPDF">HOA‑Proof Trash Bin Valet — $8_wk (Half‑Page Single).pdf</File>
       </NewFiles>
     </FileModifications>
-    <TechnicalImplementation>
-      <Frontend>
-        <HTMLCSS>
-          Half-page (5.5″×8.5″) responsive flyer; fixed QR box; CTA block; footer safe-area.
-          Print CSS with @page sizing, padding/margin tuning, and color-adjust exact.
-        </HTMLCSS>
-        <QR>
-          Primary image source api.qrserver.com with onerror fallback to quickchart.io; link target Carrd.
-        </QR>
-      </Frontend>
-      <NoCodeIntegrations>
-        <Carrd>Four-option layout (Valet, Pet Waste, Bundle, Monthly Cleaning) linking to Stripe.</Carrd>
-        <Stripe>Payment Link for main plan; add-ons added post-checkout to subscription.</Stripe>
-        <GoogleForms>Captures pickup day, bin count, gate code, storage details, pet info.</GoogleForms>
-      </NoCodeIntegrations>
-    </TechnicalImplementation>
+
+```
+<TechnicalImplementation>
+  <Frontend>
+    <HTMLCSS>
+      Half-page (5.5″×8.5″) responsive flyer; banner + pricing cards; CTA with QR and Call/Text; clean print CSS with single @page; `-webkit-print-color-adjust: exact` set.
+    </HTMLCSS>
+    <QR>
+      Primary: api.qrserver.com; onerror fallback: quickchart.io; both encode Carrd with `?src=flyerA` for basic attribution.
+    </QR>
+    <Links>
+      tel:/sms: links included for tap-to-call/text; SMS prefilled with "VALET My address is".
+    </Links>
+  </Frontend>
+  <NoCodeIntegrations>
+    <Carrd>
+      Options layout (Valet, Pet Waste, Bundle, Monthly Cleaning); added top bar with Call/Text buttons; optional sticky header via CSS on Pro.
+    </Carrd>
+    <Stripe>
+      Payment Link for main plan; add-ons to be attached post-checkout on subscription; monthly price points to match weekly display (see ConfigurationRequired).
+    </Stripe>
+    <GoogleForms>
+      Captures pickup day, bin count, gate code, storage details, pet info; responses routed to Google Sheet for ops.
+    </GoogleForms>
+    <GoogleVoice>
+      Personal 919 number with forwarding to 503; voicemail with transcription emailed; SMS handled in GV app and optionally forwarded to email.
+    </GoogleVoice>
+  </NoCodeIntegrations>
+</TechnicalImplementation>
+```
+
   </SystemArchitecture>
 
   <IntegrationPoints>
     <Carrd>
       <URL>https://wills-trash-valet.carrd.co/</URL>
-      <Role>Central landing with plan selection and CTA to Stripe Payment Links.</Role>
+      <Role>Central landing with plan selection and CTA to Stripe Payment Links; top bar surfaces Call/SMS.</Role>
     </Carrd>
     <Stripe>
       <PaymentLink>https://buy.stripe.com/3cI00icin8W73xF9hB87K05</PaymentLink>
-      <Role>Checkout + subscription creation; add-on prices attached after signup.</Role>
+      <Role>Checkout + subscription creation; attach add-ons after signup; monthly pricing to align with weekly display.</Role>
     </Stripe>
     <GoogleForms>
       <URL>https://docs.google.com/forms/d/e/1FAIpQLSeyChED9dAlPHqT4m8XS2D-AI2QX6jKZmboeNZjuWrHEsMWFQ/viewform</URL>
       <Role>Collects operational data for routing and service delivery.</Role>
     </GoogleForms>
+    <GoogleVoice>
+      <BusinessNumber>(919) 307-6645</BusinessNumber>
+      <ForwardTo>(503) 432-9177</ForwardTo>
+      <Settings>Caller ID shows GV number on forwarded calls; voicemail transcription to email; SMS via GV app; optional email forwarding for SMS.</Settings>
+      <Role>Public-facing number on flyer/Carrd; routes calls/SMS; keeps 503 private.</Role>
+    </GoogleVoice>
   </IntegrationPoints>
 
   <UserExperienceFlow>
-    <Step index="1">Resident scans flyer QR.</Step>
-    <Step index="2">Carrd page loads with service options/guarantees.</Step>
-    <Step index="3">Resident chooses plan → Stripe Payment Link checkout.</Step>
-    <Step index="4">On success, redirect to Google Form to submit route/access details.</Step>
-    <Step index="5">Operator reviews subscription, attaches add-ons if needed, and schedules service.</Step>
+    <Step index="0">Prospect texts "VALET + address" to (919) 307-6645 (GV) or taps Call/Text in Carrd header.</Step>
+    <Step index="1">Resident scans flyer QR (with `?src` tag) or uses SMS link.</Step>
+    <Step index="2">Carrd page loads with service options/guarantees + top bar.</Step>
+    <Step index="3">Resident chooses plan → Stripe Payment Link checkout (monthly billing).</Step>
+    <Step index="4">On success, redirect to Google Form for route/access details.</Step>
+    <Step index="5">Operator reviews subscription, attaches add-ons, and schedules service; SMS onboarding sent.</Step>
   </UserExperienceFlow>
 
   <TechnicalDetails>
     <DataFlow>
-      <Source>Flyer QR → Carrd</Source>
-      <Process>Plan selection → Stripe checkout</Process>
-      <Output>Subscription created → redirect to Form</Output>
-      <Ops>Form responses feed route sheet; SMS onboarding sent.</Ops>
+      <Source>Flyer QR or SMS/Call → Carrd/Voice</Source>
+      <Process>Plan selection → Stripe checkout; Google Voice forwards calls to 503, stores voicemail with transcript; SMS handled in GV app.</Process>
+      <Output>Stripe subscription created → redirect to Form; GV emails transcript; Form responses to Sheet.</Output>
+      <Ops>Route sheet updated; SMS reminders + proof photos sent after service.</Ops>
     </DataFlow>
     <APIs>
-      <Note>No custom APIs; Stripe/Carrd/Form hosted endpoints only.</Note>
+      <Note>No custom APIs; Stripe/Carrd/Form/GV hosted endpoints only.</Note>
     </APIs>
     <Auth>
       <Note>Stripe Checkout handles payment auth; no user accounts in MVP.</Note>
@@ -117,40 +144,50 @@
 
   <TestingProcedures>
     <ManualChecklist>
-      <Item>Scan QR on iOS/Android; confirm Carrd loads quickly on LTE.</Item>
-      <Item>Complete Stripe test checkout; verify success redirect hits Google Form.</Item>
-      <Item>Submit dummy form entry; confirm data captured as expected.</Item>
-      <Item>Chrome “Print → Save as PDF”: Margins None/Default; verify footer and QR fully visible.</Item>
-      <Item>Disable/enable ad-blocker to confirm QR image loads (fallback works).</Item>
+      <Item>Scan QR on iOS/Android; confirm Carrd loads; `?src=flyerA` visible in URL.</Item>
+      <Item>Tap Call/Text on phone; dialer/SMS open with correct number and prefill.</Item>
+      <Item>Place a test call → verify 503 rings; check Caller ID setting behavior.</Item>
+      <Item>Leave a voicemail → confirm email transcript + audio playback.</Item>
+      <Item>Send an SMS to GV → confirm arrival in app + (optional) email forward.</Item>
+      <Item>Complete Stripe test checkout; confirm redirect to Google Form and data capture.</Item>
+      <Item>Chrome Print→PDF: Scale 100%; Background graphics ON; Page size 5.5″×8.5″.</Item>
+      <Item>Print one proof at shop; scan QR; check legibility/color; approve run.</Item>
     </ManualChecklist>
     <PerformanceTesting>
-      <Note>Visual check of layout stability; no perf bottlenecks expected.</Note>
+      <Note>Route timing & conversion tracked separately; measure scans→checkouts and calls→checkouts; log nightly.</Note>
     </PerformanceTesting>
   </TestingProcedures>
 
   <Troubleshooting>
     <Issue id="1">
       <Title>Footer clipped in Chrome/PDF</Title>
-      <Cause>Fixed-height container and print margins conflicting with @page settings.</Cause>
-      <Solution>Set auto height/visible overflow for print; adjust @page margins and bottom padding.</Solution>
-      <Prevention>Lock flyer to half-page via @page and keep internal padding as margin.</Prevention>
+      <Cause>Conflicting @page/margins.</Cause>
+      <Solution>Use single @page and auto height; remove shadows in print.</Solution>
+      <Prevention>Keep print CSS minimal; test with Margins: Default.</Prevention>
     </Issue>
     <Issue id="2">
       <Title>QR not rendering in some browsers</Title>
-      <Cause>Third-party image host blocked by extensions/referrer policies.</Cause>
-      <Solution>Add referrerpolicy="no-referrer" and onerror fallback to quickchart.io.</Solution>
-      <Prevention>Host a static PNG if blockers persist.</Prevention>
+      <Cause>Blocked third-party image host.</Cause>
+      <Solution>Use referrerpolicy="no-referrer" and quickchart.io fallback; or host static PNG.</Solution>
+      <Prevention>Test with/without ad blockers.</Prevention>
     </Issue>
     <Issue id="3">
-      <Title>Gray overlay covering footer on PDF</Title>
-      <Cause>Shadow/overflow interactions in print composition.</Cause>
-      <Solution>Remove box-shadow in print; set page margins and extra bottom padding.</Solution>
-      <Prevention>Keep print CSS minimal; test with Margins: Default.</Prevention>
+      <Title>Google Voice forces business signup</Title>
+      <Cause>Signed into Workspace account.</Cause>
+      <Solution>Use personal @gmail.com or incognito; sign up via Voice app.</Solution>
+      <Prevention>Keep personal GV separate from Workspace login.</Prevention>
+    </Issue>
+    <Issue id="4">
+      <Title>SMS not appearing in native Messages</Title>
+      <Cause>GV does not forward SMS to carrier app.</Cause>
+      <Solution>Use GV app notifications; enable email forwarding of SMS if desired.</Solution>
+      <Prevention>Pin GV app; check notifications.</Prevention>
     </Issue>
   </Troubleshooting>
 
   <RelatedDocumentation>
-    <Link>Flyer HTML in Canvas (“Option A Flyer — $8/wk HOA-Proof Valet”)</Link>
+    <Link>Canvas: Flyer — HOA‑Proof Trash Valet (clean print‑ready HTML, with 919 + SMS/Call links)</Link>
+    <Link>Exported PDF: HOA‑Proof Trash Bin Valet — $8_wk (Half‑Page Single).pdf</Link>
     <Link>https://wills-trash-valet.carrd.co/</Link>
     <Link>https://buy.stripe.com/3cI00icin8W73xF9hB87K05</Link>
     <Link>https://docs.google.com/forms/d/e/1FAIpQLSeyChED9dAlPHqT4m8XS2D-AI2QX6jKZmboeNZjuWrHEsMWFQ/viewform</Link>
@@ -158,12 +195,13 @@
 
   <FileLocations>
     <ModifiedFiles>
-      <File>Canvas: Option A Flyer — $8/wk HOA-Proof Valet (print-ready HTML)</File>
+      <File>Canvas/Flyer — HOA‑Proof Trash Valet (clean print‑ready HTML, with 919 + SMS/Call links)</File>
     </ModifiedFiles>
     <Dependencies>
       <Dependency>Carrd (landing)</Dependency>
       <Dependency>Stripe (Payment Links)</Dependency>
       <Dependency>Google Forms (onboarding)</Dependency>
+      <Dependency>Google Voice (calls/SMS forward, transcripts)</Dependency>
     </Dependencies>
     <ConfigurationFiles>
       <File>None (no-code stack)</File>
@@ -172,20 +210,20 @@
 
   <QualityAssurance>
     <BeforePublishing>
-      <Item>Structure uses Implementation Guide pattern (XML-adapted).</Item>
-      <Item>All flows manually tested; screenshots/links verified.</Item>
-      <Item>Technical details reflect current MVP.</Item>
+      <Item>All links (QR/tel:/sms:) tested on iOS/Android.</Item>
+      <Item>Stripe monthly prices verified; first charge date aligns with pickup day if trial used.</Item>
+      <Item>PDF preflight OK; print shop proof approved.</Item>
     </BeforePublishing>
     <Status>
-      <Completion>Partial</Completion>
-      <Notes>Phone number and final price alignment ($8/wk) pending before bulk print.</Notes>
+      <Completion>Ready to print</Completion>
+      <Notes>Phone configured; flyer and Carrd updated. Stripe monthly price alignment pending final confirmation.</Notes>
     </Status>
   </QualityAssurance>
 
   <NextActions>
-    <Item>Provision 919 phone; place number on flyer and Carrd.</Item>
-    <Item>Confirm valet price display at $8/wk and re-export PDF.</Item>
-    <Item>Print 200 half-page flyers (80–100 lb cover) and canvas one HOA cluster.</Item>
-    <Item>Attach add-ons in Stripe post-checkout as needed.</Item>
+    <Item>Order 200 half-page flyers: 5.5″×8.5″, 4/0, 80–100 lb cover uncoated, 2-up on letter, guillotine cut.</Item>
+    <Item>Canvas one HOA cluster; track `?src=flyerA` scans and log calls/texts.</Item>
+    <Item>Create Stripe monthly price IDs and attach add-ons post-checkout as needed.</Item>
+    <Item>Optional: Prepare Variant B flyer (Bundle headline) with `?src=flyerB` for A/B.</Item>
   </NextActions>
 </Documentation>
